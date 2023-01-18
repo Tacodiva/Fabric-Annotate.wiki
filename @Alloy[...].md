@@ -23,7 +23,7 @@ As you may have guessed, `@AlloyHead` injects the method at the head of the targ
 
 ## Parameters
 
-Whilst the parameters of the method are used to find the target, special Alloy annotated parameters can be used to get additional information into your mixin.
+Whilst the parameters of the method are used to find the target, special Alloy annotated parameters can be used to get additional information into your mixin. The position and name of the annotated parameters does not matter.
 
 ### @AlloyThis
 Any parameter annotated with `@AlloyThis` will take on the value of 'this', like so:
@@ -33,12 +33,11 @@ public static void calculateStuff(@AlloyThis MyThing _this, double number, Entit
     LOG.info("Calculate stuff called on " + _this);
 }
 ```
-It doesn't have to be the first parameter and can be named whatever you like, but the type must be the same as the target method's declaring type.
 
 ### @AlloyInfo
 Any parameter annotated with `@AlloyThis` will be set to `CallbackInfo` or `CallbackInfoReturnable<T>` just like from a "vanilla" mixin.
 ```java
-@AlloyHead(MyThing.class)
+@AlloyHead(value = MyThing.class, cancellable = true)
 public static void calculateStuff(double number, Entity stuff, @AlloyInfo CallbackInfoReturnable<Double> cbi) {
     cbi.setReturnValue(420.69);
 }
@@ -56,7 +55,7 @@ public static void calculateStuff(double number, Entity stuff, @AlloyReturned do
 ## Canceling
 To cancel the underlying method from being called there are two options. Firstly, you can use `@AlloyInfo` to get the info and cancel the method the same way you would without Annotate. However, if you cancel every call your mixin intercepts, you can simply make your mixin return the replacement return value. The following example does the exact same thing as the example under '@AlloyInfo'. 
 ```java
-@AlloyHead(MyThing.class)
+@AlloyHead(MyThing.class) // <-- Notice cancellable is automatically set to true
 public static double calculateStuff(double number, Entity stuff) {
     return 420.69;
 }
