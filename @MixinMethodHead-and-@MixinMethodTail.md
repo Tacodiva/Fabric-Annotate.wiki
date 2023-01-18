@@ -10,7 +10,7 @@ public class MyThing {
     }
 }
 ```
-To simply intercept the second method, instead of creating a class in your mixins package then working out the method descriptor if needed then adding it to your mod's json, you can inject into it's head like this:
+To simply intercept the second method, instead of creating a class in your mixins package then working out the method descriptor if needed then adding it to your mod's json, you can inject into its head like this:
 ```java
 @MixinMethodHead(MyThing.class)
 public static void calculateStuff(double a, Entity b) {
