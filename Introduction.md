@@ -1,0 +1,3 @@
+As you may have gathered from the name, Java annotations are at the heart of this library and it makes liberal use of them. Rather than registering everything in an entry-point as you may be used to, annotations on types and methods are used to register things. Of course, you can still register things using code but for most things that won't be necessary.
+
+Eventually, I want to allow adding everything you would want to add in a normal mod (entities, items, blocks, etc.) all possible through annotations. Because it's far from being completed, only a few things are 'done'. Take a look at the right sidebar for those things!
