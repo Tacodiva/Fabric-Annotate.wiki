@@ -35,7 +35,7 @@ public static void calculateStuff(@AlloyThis MyThing _this, double number, Entit
 ```
 
 ### @AlloyInfo
-Any parameter annotated with `@AlloyThis` will be set to `CallbackInfo` or `CallbackInfoReturnable<T>` just like from a "vanilla" mixin.
+Any parameter annotated with `@AlloyInfo` will be set to `CallbackInfo` or `CallbackInfoReturnable<T>` just like from a "vanilla" mixin.
 ```java
 @AlloyHead(value = MyThing.class, cancellable = true)
 public static void calculateStuff(double number, Entity stuff, @AlloyInfo CallbackInfoReturnable<Double> cbi) {
@@ -43,7 +43,7 @@ public static void calculateStuff(double number, Entity stuff, @AlloyInfo Callba
 }
 ```
 ### @AlloyReturned
-Instead of using `CallbackInfoReturnable<T>` to access the value which would have been returned by the target you can use a parameter annotated with `@AlloyReturned`.
+Instead of using `CallbackInfoReturnable<T>.getReturnValue()` to access the value which would have been returned by the target you can use a parameter annotated with `@AlloyReturned`.
 ```java
 @AlloyTail(MyThing.class)
 public static void calculateStuff(double number, Entity stuff, @AlloyReturned double oldReturnValue) {
