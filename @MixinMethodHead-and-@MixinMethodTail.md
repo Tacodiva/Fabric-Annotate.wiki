@@ -53,6 +53,6 @@ public static void calculateStuff(double number, Entity stuff, CallbackInfo info
     LOG.info("calculateStuff was going to return " + oldReturnValue);
 }
 ```
-## How?
+## but how tho?
 
 If you understand how the Fabric Loader works, you may be asking yourself how Annotate can create mixins that aren't in the correct format, haven't been remapped and aren't even in their own package at runtime. To you, curious reader, I would say that unless you've cleansed your mind of social constructs like so-called "safe" and "good" code, some questions are better left unanswered.
