@@ -5,7 +5,7 @@ The `@Entrypoint` annotation can be put on methods and will run those methods as
 ```java
 public class MyEntrypoint {
     @Entrypoint
-    public static void () {
+    public static void onInitialize() {
         System.out.println("Hello, Annotate World!");
     }
 }
