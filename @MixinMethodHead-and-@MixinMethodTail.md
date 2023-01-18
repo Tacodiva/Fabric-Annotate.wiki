@@ -53,5 +53,6 @@ public static void calculateStuff(double number, Entity stuff, CallbackInfo info
     LOG.info("calculateStuff was going to return " + oldReturnValue);
 }
 ```
+## HOW?!
 
-
+If you understand how the Fabric Loader works, you may be wondering how it is possible for Annotate achieves this. To you, curious reader, I would say that some questions are better left unanswered. 
