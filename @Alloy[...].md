@@ -1,0 +1,72 @@
+## Basics
+
+Alloy is a module of Annotate which makes creating mixins easier.
+
+Imagine a class you want to mixin to looks like this:
+```java
+public class MyThing {
+    public double calculateStuff(double number, Entity stuff) {
+        // ...
+    }
+}
+```
+To simply intercept the second method, instead of creating a class in your mixins package then working out the method descriptor if needed then adding it to your mod's json, you can inject into its head like this:
+```java
+@AlloyHead(MyThing.class)
+public static void calculateStuff(double a, Entity b) {
+    LOG.info("Calculate stuff called!");
+}
+```
+Notice that the target method is found based on the name and signature of your mixin method. The arguments of the mixin must match the target method, but if you want to name it something else simply pass the `name` parameter of `@AlloyHead` and the resolver will look for a method with that name instead of the name of your method. The names of the parameters do not matter. Additionally, this method doesn't have to be in any specific package or any specific type, you can put it wherever it makes most sense.
+
+As you may have guessed, `@AlloyHead` injects the method at the head of the target and `@AlloyTail` injects the method at the tail of the target. 
+
+## Parameters
+
+Whilst the parameters of the method are used to find the target, special Alloy annotated parameters can be used to get additional information into your mixin.
+
+### @AlloyThis
+Any parameter annotated with `@AlloyThis` will take on the value of 'this', like so:
+```java
+@AlloyHead(MyThing.class)
+public static void calculateStuff(@AlloyThis MyThing _this, double number, Entity stuff) {
+    LOG.info("Calculate stuff called on " + _this);
+}
+```
+It doesn't have to be the first parameter and can be named whatever you like, but the type must be the same as the target method's declaring type.
+
+### @AlloyInfo
+Any parameter annotated with `@AlloyThis` will be set to `CallbackInfo` or `CallbackInfoReturnable<T>` just like from a "vanilla" mixin.
+```java
+@AlloyHead(MyThing.class)
+public static void calculateStuff(double number, Entity stuff, @AlloyInfo CallbackInfoReturnable<Double> cbi) {
+    cbi.setReturnValue(420.69);
+}
+```
+### @AlloyReturned
+Instead of using `CallbackInfoReturnable<T>` to access the value which would have been returned by the target you can use a parameter annotated with `@AlloyReturned`.
+```java
+@AlloyTail(MyThing.class)
+public static void calculateStuff(double number, Entity stuff, @AlloyReturned double oldReturnValue) {
+    LOG.info("calculateStuff was going to return " + oldReturnValue);
+}
+```
+###
+
+## Canceling
+To cancel the underlying method from being called there are two options. Firstly, you can use `@AlloyInfo` to get the info and cancel the method the same way you would without Annotate. However, if you cancel every call your mixin intercepts, you can simply make your mixin return the replacement return value. The following example does the exact same thing as the example under '@AlloyInfo'. 
+```java
+@AlloyHead(MyThing.class)
+public static double calculateStuff(double number, Entity stuff) {
+    return 420.69;
+}
+```
+
+
+***
+
+
+**but how tho?**
+
+If you understand how the Fabric Loader works, you may be asking yourself how Annotate can create mixins that aren't in the correct format, haven't been remapped and aren't even in their own package at runtime. To you, curious reader, I would say that unless you've cleansed your mind of social constructs like so-called "safe" and "good" code, some questions are better left unanswered.
+
