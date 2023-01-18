@@ -55,4 +55,4 @@ public static void calculateStuff(double number, Entity stuff, CallbackInfo info
 ```
 ## HOW?!
 
-If you understand how the Fabric Loader works, you may be wondering how it is possible for Annotate achieves this. To you, curious reader, I would say that some questions are better left unanswered. 
+If you understand how the Fabric Loader works, you may be wondering how it is possible for Annotate to achieve these things. To you, curious reader, I would say that unless you've cleansed your mind of social constructs like so-called "safe" and "good", some questions are better left unanswered.
