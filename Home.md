@@ -6,7 +6,7 @@ As you may have gathered from the name, Java annotations are at the heart of thi
 
 Eventually, I want to allow adding everything you would want to add in a normal mod (entities, items, blocks, etc.) all possible through annotations. As this project is getting kinda large, this wiki is mainly just for me to remember what everything does right now. 
 
-A good starting point is `@Entrypoint` (makes sense, right?) which explains some core concepts of Annotate.
+A good starting point is [`@Entrypoint`](https://github.com/Tacodiva/Fabric-Annotate/wiki/@Entrypoint) (makes sense, right?) which explains some core concepts of Annotate.
 
 ## Setup
 
