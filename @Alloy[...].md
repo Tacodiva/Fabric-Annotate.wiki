@@ -43,7 +43,7 @@ public static void calculateStuff(double number, Entity stuff, @AlloyReturned St
 }
 ```
 ### @AlloyLocal
-Allows capturing local variables from the target method. The arguments of this annotation work the same way as mixin's [`@ModifyVariable`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html) or MixinExtras' [`@local`](https://github.com/LlamaLad7/MixinExtras/wiki/Sugar#local), but in short;
+Allows capturing local variables from the target method. The arguments of this annotation work the same way as mixin's [`@ModifyVariable`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html) or MixinExtras' [`@Local`](https://github.com/LlamaLad7/MixinExtras/wiki/Sugar#local), but in short;
 ```java
 // No arguments captures the only local variable with the same type as the parameter
 // Throws an exception if there's more than one local variable with that type
